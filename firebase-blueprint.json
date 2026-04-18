@@ -1,0 +1,130 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Information about a platform user or admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "isAdmin": { "type": "boolean" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email"]
+    },
+    "Post": {
+      "title": "Article or Summary",
+      "description": "An article, book summary, or insight post.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "slug": { "type": "string" },
+        "content": { "type": "string" },
+        "excerpt": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "category": { "type": "string" },
+        "type": { "type": "string", "enum": ["article", "book-summary", "finance", "politics", "self-development", "productivity"] },
+        "language": { "type": "string", "enum": ["en", "so"] },
+        "featuredImage": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "viewCount": { "type": "number" }
+      },
+      "required": ["title", "slug", "content", "authorId", "type", "language"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Content category.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "slug": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["name", "slug"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "User feedback on posts.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "content": { "type": "string" },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "content", "userName"]
+    },
+    "Report": {
+      "title": "Deep Report",
+      "description": "Professional downloadable report.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "pdfUrl": { "type": "string" },
+        "thumbnail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "pdfUrl"]
+    },
+    "Subscriber": {
+      "title": "Newsletter Subscriber",
+      "description": "User subscribed to insights.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email"]
+    },
+    "Settings": {
+      "title": "Site Settings",
+      "description": "Global configuration for the platform.",
+      "type": "object",
+      "properties": {
+        "facebook": { "type": "string" },
+        "twitter": { "type": "string" },
+        "instagram": { "type": "string" },
+        "linkedin": { "type": "string" },
+        "contactEmail": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "settings/site": {
+      "schema": "Settings",
+      "description": "Global platform settings."
+    },
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and settings."
+    },
+    "posts/{postId}": {
+      "schema": "Post",
+      "description": "Published articles and book summaries."
+    },
+    "categories/{categoryId}": {
+      "schema": "Category",
+      "description": "Post categories."
+    },
+    "posts/{postId}/comments/{commentId}": {
+      "schema": "Comment",
+      "description": "Comments on specific posts."
+    },
+    "reports/{reportId}": {
+      "schema": "Report",
+      "description": "Deep professional reports."
+    },
+    "subscribers/{subscriberId}": {
+      "schema": "Subscriber",
+      "description": "Email newsletter subscribers."
+    }
+  }
+}
